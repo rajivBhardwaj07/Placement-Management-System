@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    @apply text-gray-800;
+    background-color: #f5f6fb;
+    /* Multi-hue mesh: faint dot grid on top, then colorful soft blobs around the edges. */
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(79, 70, 229, 0.06) 1px, transparent 0),
+      radial-gradient(50% 50% at 0% 0%, rgba(99, 102, 241, 0.20), transparent 60%),   /* indigo  TL */
+      radial-gradient(45% 45% at 100% 0%, rgba(244, 114, 182, 0.18), transparent 60%), /* rose    TR */
+      radial-gradient(45% 50% at 50% 0%, rgba(168, 85, 247, 0.15), transparent 60%),   /* violet  top */
+      radial-gradient(50% 50% at 0% 100%, rgba(45, 212, 191, 0.18), transparent 60%),  /* teal    BL */
+      radial-gradient(50% 50% at 100% 100%, rgba(251, 146, 60, 0.16), transparent 60%),/* amber   BR */
+      radial-gradient(45% 50% at 50% 100%, rgba(56, 189, 248, 0.16), transparent 60%); /* sky     bot */
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection { background: rgba(99,102,241,0.18); }
+
+  /* Subtle, modern scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: #c7cbe0 transparent; }
+  *::-webkit-scrollbar { width: 9px; height: 9px; }
+  *::-webkit-scrollbar-thumb { background: #cdd1e6; border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb:hover { background: #b3b8d6; background-clip: content-box; }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+           transition-all duration-150 ease-out select-none
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2
+           active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-soft
+           bg-gradient-to-b from-brand-500 to-brand-600 hover:from-brand-500 hover:to-brand-700
+           hover:shadow-lift;
+  }
+  .btn-ghost {
+    @apply btn border border-gray-200 bg-white/80 text-gray-700 shadow-soft backdrop-blur
+           hover:border-brand-200 hover:bg-white hover:text-brand-700;
+  }
+  .btn-danger {
+    @apply btn text-white shadow-soft bg-gradient-to-b from-red-500 to-red-600 hover:to-red-700;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800
+           shadow-sm transition placeholder:text-gray-400
+           focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold text-gray-600; }
+
+  /* ── Surfaces ────────────────────────────────────────── */
+  .card {
+    @apply rounded-2xl border border-gray-100 bg-white/90 p-5 shadow-soft backdrop-blur
+           transition-all duration-200;
+  }
+  a.card, button.card { @apply hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift; }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* Gradient page headings */
+  .heading-gradient {
+    @apply bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-in { @apply animate-fade-in; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Dark theme. Toggled by adding `dark` to <html>. These rules are
+   intentionally unlayered so they override Tailwind utility classes
+   (e.g. text-gray-900, bg-white) without editing every component.
+   ────────────────────────────────────────────────────────────── */
+html.dark body {
+  color: #e2e8f0;
+  background-color: #0a0e1f;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.06) 1px, transparent 0),
+    radial-gradient(55% 50% at 0% 0%, rgba(99, 102, 241, 0.30), transparent 60%),
+    radial-gradient(50% 45% at 100% 0%, rgba(217, 70, 239, 0.22), transparent 60%),
+    radial-gradient(55% 55% at 100% 100%, rgba(14, 165, 233, 0.22), transparent 60%),
+    radial-gradient(50% 50% at 0% 100%, rgba(16, 185, 129, 0.18), transparent 60%),
+    radial-gradient(45% 50% at 50% 100%, rgba(244, 114, 182, 0.16), transparent 60%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Surfaces */
+.dark .card { background-color: rgba(17, 20, 38, 0.66) !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+.dark .bg-white { background-color: #11142a !important; }
+.dark .bg-white\/90, .dark .bg-white\/80, .dark .bg-white\/70 { background-color: rgba(17, 20, 38, 0.72) !important; }
+.dark .bg-gray-50 { background-color: rgba(255, 255, 255, 0.04) !important; }
+.dark .border-gray-100, .dark .border-gray-200 { border-color: rgba(255, 255, 255, 0.08) !important; }
+.dark .shadow-soft, .dark .shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25) !important; }
+
+/* Inputs & ghost buttons */
+.dark .input { background-color: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #e5e7eb !important; }
+.dark .input::placeholder { color: #64748b !important; }
+.dark .label { color: #cbd5e1 !important; }
+.dark .btn-ghost { background-color: rgba(255, 255, 255, 0.06) !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #e2e8f0 !important; }
+.dark .btn-ghost:hover { background-color: rgba(255, 255, 255, 0.12) !important; color: #fff !important; }
+
+/* Text — recolor the gray scale for dark surfaces */
+.dark .text-gray-900 { color: #f8fafc !important; }
+.dark .text-gray-800 { color: #e8edf6 !important; }
+.dark .text-gray-700 { color: #cbd5e1 !important; }
+.dark .text-gray-600 { color: #aab4c5 !important; }
+.dark .text-gray-500 { color: #97a3b6 !important; }
+.dark .text-gray-400 { color: #6b7689 !important; }
+
+/* Brand-tinted helpers stay readable on dark */
+.dark .bg-brand-50 { background-color: rgba(99, 102, 241, 0.18) !important; }
+.dark .text-brand-700 { color: #a5b4fc !important; }
+.dark .hover\:bg-gray-100:hover { background-color: rgba(255, 255, 255, 0.08) !important; }
+
+/* Auth screens: neutralize the light gradient so the dark mesh shows */
+.dark .bg-gradient-to-br.from-brand-50 { background-image: none !important; background-color: transparent !important; }
